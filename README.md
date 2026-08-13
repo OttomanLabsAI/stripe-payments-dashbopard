@@ -1,1 +1,1 @@
-# stripe-payments-dashbopard
+# stripe-payments-dashboard
