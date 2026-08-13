@@ -2,7 +2,7 @@
 
 A single-file, client-side dashboard for browsing payments from a Stripe account. Paste a **read-only restricted key** and the page loads charges directly from the Stripe API in your browser — the key stays in memory in the tab and is never sent anywhere except `api.stripe.com`. A sample-data mode works without any key.
 
-Everything lives in `index.html` (Chart.js is bundled inline), so there is no build step and no dependencies.
+Everything lives in `public/index.html` (Chart.js is bundled inline), so there is no build step and no dependencies.
 
 ## Features
 
@@ -12,11 +12,13 @@ Everything lives in `index.html` (Chart.js is bundled inline), so there is no bu
 - Searchable, filterable transactions table with CSV export
 - Payments are grouped into services by keyword rules — edit `CATEGORY_RULES` at the top of the script in `index.html` to match your own charge descriptions
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare
 
-1. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git** and pick this repository.
-2. Leave **Build command** empty and set **Build output directory** to `/` (the repo root).
-3. Deploy. The `_headers` file is applied automatically and sets a strict Content-Security-Policy so the page can only ever talk to `api.stripe.com`.
+The repo is set up for **Cloudflare Workers with static assets**: `wrangler.jsonc` serves the `public/` directory, so the git-connected build's default deploy command `npx wrangler deploy` works as-is (no build command needed). The `name` in `wrangler.jsonc` must match the Worker's name in the Cloudflare dashboard — edit it there if you called the Worker something else.
+
+The `public/_headers` file is applied automatically and sets a strict Content-Security-Policy so the page can only ever talk to `api.stripe.com`.
+
+It also works on **Cloudflare Pages**: connect the repo, leave the build command empty, and set the build output directory to `public`.
 
 ## Creating the Stripe key
 
@@ -24,10 +26,8 @@ Stripe Dashboard → **Developers → API keys → Create restricted key**. Give
 
 ## Running locally
 
-Open `index.html` directly in a browser, or serve the folder:
+Open `public/index.html` directly in a browser, or run the site exactly as Cloudflare serves it (headers included):
 
 ```sh
-python3 -m http.server 8788
+npx wrangler dev
 ```
-
-and open <http://localhost:8788>.

@@ -1,0 +1,9 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "stripe-payments-dashbopard",
+  "compatibility_date": "2026-08-13",
+  // Static site only — no Worker script. _headers inside the directory is applied automatically.
+  "assets": {
+    "directory": "./public"
+  }
+}
